@@ -1,49 +1,41 @@
 import { NextResponse } from 'next/server';
 import {
-  isAuthorizedAdminEmail,
   createSessionToken,
+  getConfiguredAdminPasskey,
   SESSION_COOKIE_NAME,
-  DEFAULT_ADMIN_PASSKEY,
+  verifyPasskeyTimingSafe,
 } from '@/lib/auth';
 
 export async function POST(request: Request) {
   try {
-    const body = await request.json();
-    const { email, passkey } = body;
-
-    if (!email) {
+    if (!getConfiguredAdminPasskey()) {
       return NextResponse.json(
-        { error: 'Adresse email requise.' },
-        { status: 400 }
+        {
+          error:
+            'Clé STUDIO_ADMIN_KEY absente côté serveur. Ajoutez STUDIO_ADMIN_KEY dans .env.local (local) ou dans les variables d’environnement Vercel.',
+        },
+        { status: 503 }
       );
     }
 
-    const cleanEmail = email.trim().toLowerCase();
+    const body = (await request.json()) as { passkey?: string; email?: string };
+    const passkey = typeof body.passkey === 'string' ? body.passkey : '';
 
-    // Verification: Must either be an authorized email address OR provide the studio admin passkey
-    const emailAuthorized = isAuthorizedAdminEmail(cleanEmail);
-    const passkeyValid = passkey && passkey.trim() === DEFAULT_ADMIN_PASSKEY;
-
-    if (!emailAuthorized && !passkeyValid) {
+    if (!verifyPasskeyTimingSafe(passkey)) {
       return NextResponse.json(
-        { error: 'Accès refusé. Cette adresse n’est pas habilitée pour l’administration DYAD Studio.' },
-        { status: 403 }
+        { error: 'Code d’accès invalide.' },
+        { status: 401 }
       );
     }
 
-    // Create session token
-    const token = createSessionToken(cleanEmail, 'super_admin');
+    const cleanEmail = (typeof body.email === 'string' && body.email.trim()) || 'admin@dyad.studio';
+    const token = createSessionToken(cleanEmail);
 
     const response = NextResponse.json({
       success: true,
-      message: 'Authentification réussie.',
-      user: {
-        email: cleanEmail,
-        role: 'super_admin',
-      },
+      user: { email: cleanEmail, role: 'super_admin' },
     });
 
-    // Set secure HTTP-only cookie
     response.cookies.set({
       name: SESSION_COOKIE_NAME,
       value: token,
@@ -51,12 +43,11 @@ export async function POST(request: Request) {
       secure: process.env.NODE_ENV === 'production',
       sameSite: 'lax',
       path: '/',
-      maxAge: 60 * 60 * 24 * 7, // 7 days
+      maxAge: 60 * 60 * 24 * 7,
     });
 
     return response;
-  } catch (error: any) {
-    console.error('[DYAD Studio Auth Error]:', error);
+  } catch {
     return NextResponse.json(
       { error: 'Erreur interne lors de l’authentification.' },
       { status: 500 }

@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "sync:dyad": "node scripts/sync-dyad-snapshot.mjs",
+    "capture:previews": "node scripts/capture-previews.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.49.1",

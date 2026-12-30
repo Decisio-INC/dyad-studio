@@ -2,61 +2,226 @@
 
 @theme inline {
   --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: var(--font-serif-display), "Instrument Serif", Georgia, "Times New Roman", serif;
   --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
-@layer base {
-  :root {
-    --bg: #09090B;
-    --surface: #111113;
-    --surface-elevated: #161619;
-    --border: rgba(255, 255, 255, 0.08);
-    --border-hover: #27272A;
-    --text-primary: #FAFAFA;
-    --text-secondary: #A1A1AA;
-    --text-muted: #71717A;
-  }
+/* ============================================================================
+   DUAL THEME SYSTEM
+   Default: Editorial White Mode (#FAF9F7 / #FFFFFF)
+   Toggle:  Midnight Blue Dark Mode (#070D19 / #0C1526)
+   ============================================================================ */
+:root,
+html[data-theme="light"] {
+  --bg: #FAF9F7;
+  --bg-elevated: #FFFFFF;
+  --surface: rgba(255, 255, 255, 0.84);
+  --surface-solid: #FFFFFF;
+  --surface-muted: #F3F1EC;
+  --header-bg: rgba(250, 249, 247, 0.82);
+  --border: rgba(15, 23, 42, 0.085);
+  --border-strong: rgba(15, 23, 42, 0.16);
+  --ink: #0B1020;
+  --ink-secondary: #475569;
+  --ink-muted: #64748B;
+  --accent-primary: #0B1020;
+  --accent-primary-ink: #FFFFFF;
+  --accent-warm: #9A5B3E;
+  --card-shadow: 0 1px 2px rgba(11, 16, 32, 0.04), 0 8px 28px -18px rgba(11, 16, 32, 0.10);
+  --card-shadow-hover: 0 10px 34px -14px rgba(11, 16, 32, 0.16), 0 2px 6px rgba(11, 16, 32, 0.05);
+  --aurora-1: rgba(214, 179, 152, 0.34);
+  --aurora-2: rgba(143, 186, 179, 0.28);
+  --aurora-3: rgba(169, 165, 207, 0.25);
+  --grain-opacity: 0.032;
+  color-scheme: light;
+}
 
+html[data-theme="dark"] {
+  --bg: #070D19;
+  --bg-elevated: #0C1526;
+  --surface: rgba(12, 21, 38, 0.84);
+  --surface-solid: #0C1526;
+  --surface-muted: #111E36;
+  --header-bg: rgba(7, 13, 25, 0.82);
+  --border: rgba(148, 163, 184, 0.16);
+  --border-strong: rgba(148, 163, 184, 0.28);
+  --ink: #F1F5F9;
+  --ink-secondary: #94A3B8;
+  --ink-muted: #64748B;
+  --accent-primary: #F1F5F9;
+  --accent-primary-ink: #070D19;
+  --accent-warm: #D09B7F;
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.32), 0 14px 36px -22px rgba(0, 0, 0, 0.65);
+  --card-shadow-hover: 0 16px 40px -16px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(148, 163, 184, 0.22);
+  --aurora-1: rgba(56, 108, 168, 0.22);
+  --aurora-2: rgba(45, 106, 98, 0.18);
+  --aurora-3: rgba(130, 88, 106, 0.18);
+  --grain-opacity: 0.04;
+  color-scheme: dark;
+}
+
+@layer base {
   html {
     background-color: var(--bg);
-    color: var(--text-primary);
+    color: var(--ink);
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    color-scheme: dark;
+    transition: background-color 280ms ease, color 280ms ease;
   }
 
   body {
     background-color: var(--bg);
-    color: var(--text-primary);
+    color: var(--ink);
     overflow-x: hidden;
   }
 
   ::selection {
-    background-color: #FAFAFA;
-    color: #09090B;
+    background-color: var(--ink);
+    color: var(--bg);
   }
 }
 
-/* Utility classes for crisp dark scrollbars */
+.font-display {
+  font-family: var(--font-serif-display), "Instrument Serif", Georgia, serif;
+}
+
+/* ============================================================================
+   DYNAMIC DYAD BRAND MARK
+   ============================================================================ */
+.dyad-mark-tile {
+  fill: var(--ink);
+  transition: fill 260ms ease;
+}
+.dyad-mark-arc-left {
+  stroke: var(--bg);
+  stroke-opacity: 0.45;
+  transform-origin: 18px 18px;
+}
+.dyad-mark-arc-right {
+  stroke: var(--bg);
+  transform-origin: 18px 18px;
+}
+.dyad-mark-axis {
+  stroke: var(--bg);
+  stroke-opacity: 0.72;
+}
+.dyad-mark-pole-a {
+  fill: var(--bg);
+}
+.dyad-mark-pole-b {
+  stroke: var(--bg);
+  fill: var(--ink);
+  transition: fill 260ms ease;
+}
+.dyad-mark-spark {
+  fill: #D09B7F;
+  transform-origin: 18px 13.2px;
+}
+
+@keyframes dyad-orbit-left {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(-7deg) scale(1.03); }
+}
+@keyframes dyad-orbit-right {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(7deg) scale(1.03); }
+}
+@keyframes dyad-spark-pulse {
+  0%, 100% { opacity: 0.65; transform: scale(0.92); }
+  50% { opacity: 1; transform: scale(1.25); }
+}
+
+.dyad-mark-animated .dyad-mark-arc-left {
+  animation: dyad-orbit-left 7s ease-in-out infinite;
+}
+.dyad-mark-animated .dyad-mark-arc-right {
+  animation: dyad-orbit-right 7s ease-in-out infinite;
+}
+.dyad-mark-animated .dyad-mark-spark {
+  animation: dyad-spark-pulse 5.2s ease-in-out infinite;
+}
+.group:hover .dyad-mark-animated .dyad-mark-arc-left,
+.dyad-mark-animated:hover .dyad-mark-arc-left {
+  transform: rotate(-18deg) scale(1.06);
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.group:hover .dyad-mark-animated .dyad-mark-arc-right,
+.dyad-mark-animated:hover .dyad-mark-arc-right {
+  transform: rotate(18deg) scale(1.06);
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ============================================================================
+   GPU-ACCELERATED AMBIENT SILK / AURORA BACKGROUND
+   ============================================================================ */
+@keyframes dyad-drift-a {
+  0%, 100% { transform: translate3d(-4%, -2%, 0) scale(1); }
+  50% { transform: translate3d(5%, 4%, 0) scale(1.08); }
+}
+@keyframes dyad-drift-b {
+  0%, 100% { transform: translate3d(3%, 2%, 0) scale(1.04); }
+  50% { transform: translate3d(-5%, -3%, 0) scale(0.96); }
+}
+@keyframes dyad-drift-c {
+  0%, 100% { transform: translate3d(0%, 4%, 0) scale(0.98); }
+  50% { transform: translate3d(-3%, -5%, 0) scale(1.06); }
+}
+
+.dyad-aurora-a {
+  animation: dyad-drift-a 26s ease-in-out infinite;
+  will-change: transform;
+}
+.dyad-aurora-b {
+  animation: dyad-drift-b 32s ease-in-out infinite;
+  will-change: transform;
+}
+.dyad-aurora-c {
+  animation: dyad-drift-c 38s ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dyad-mark-animated .dyad-mark-arc-left,
+  .dyad-mark-animated .dyad-mark-arc-right,
+  .dyad-mark-animated .dyad-mark-spark,
+  .dyad-aurora-a,
+  .dyad-aurora-b,
+  .dyad-aurora-c {
+    animation: none !important;
+  }
+}
+
+/* Surface helpers */
+.dyad-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--card-shadow);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 220ms ease,
+              box-shadow 220ms ease,
+              background-color 220ms ease;
+}
+.dyad-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--card-shadow-hover);
+  transform: translateY(-2px);
+}
+
+/* Minimal scrollbars */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
 }
-
 ::-webkit-scrollbar-track {
-  background: #09090B;
+  background: transparent;
 }
-
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.14);
+  background: var(--border-strong);
   border-radius: 9999px;
 }
-
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.28);
-}
-
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -65,37 +230,23 @@
   scrollbar-width: none;
 }
 
-/* Accessible focus ring */
 :focus-visible {
-  outline: 1.5px solid rgba(250, 250, 250, 0.72);
+  outline: 1.5px solid var(--accent-warm);
   outline-offset: 2px;
 }
 
-/* Drawer & backdrop transitions */
+/* Drawer animations */
 @keyframes dyad-fade-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
-
 @keyframes dyad-slide-in-right {
-  from {
-    transform: translateX(24px);
-    opacity: 0.4;
-  }
-  to {
-    transform: translateX(0);
-    opacity: 1;
-  }
+  from { transform: translateX(28px); opacity: 0.35; }
+  to { transform: translateX(0); opacity: 1; }
 }
-
 .animate-dyad-fade {
-  animation: dyad-fade-in 180ms ease-out forwards;
+  animation: dyad-fade-in 200ms ease-out forwards;
 }
-
 .animate-dyad-drawer {
-  animation: dyad-slide-in-right 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: dyad-slide-in-right 260ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }

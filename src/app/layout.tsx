@@ -1,11 +1,19 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter, JetBrains_Mono } from 'next/font/google';
+import { Instrument_Serif, Inter, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 
 const inter = Inter({
   subsets: ['latin'],
   display: 'swap',
   variable: '--font-inter',
+});
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ['latin'],
+  weight: '400',
+  style: ['normal', 'italic'],
+  display: 'swap',
+  variable: '--font-serif-display',
 });
 
 const jetbrainsMono = JetBrains_Mono({
@@ -15,58 +23,57 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: '#09090B',
-  colorScheme: 'dark',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#FAF9F7' },
+    { media: '(prefers-color-scheme: dark)', color: '#070D19' },
+  ],
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
 };
 
 export const metadata: Metadata = {
-  title: 'Dyad — Venture Studio en dynamiques sociales & systèmes relationnels',
+  title: 'Dyad — Comprendre vos relations. Choisir avec clarté.',
   description:
-    'Catalogue vivant de 171 SaaS répartis en 7 catégories dédiés aux dynamiques sociales, à la psychologie relationnelle et aux systèmes comportementaux.',
+    '171 micro-SaaS spécialisés en dynamiques sociales, psychologie relationnelle et systèmes comportementaux. Décodez les signaux, sortez des boucles et décidez avec lucidité.',
   keywords: [
     'Dyad',
     'Venture Studio',
-    'Dynamiques sociales',
     'Psychologie relationnelle',
-    'Systèmes comportementaux',
+    'Dynamiques sociales',
     'Attachement',
-    'Sociologie H/F',
-    'SaaS Portfolio',
+    'Couple',
+    'Séduction',
+    'Communication',
   ],
   authors: [{ name: 'Dyad Studio' }],
   creator: 'Dyad Studio',
   publisher: 'Dyad Studio',
-  metadataBase: new URL('https://dyad-vert.vercel.app'),
-  alternates: {
-    canonical: '/',
-  },
+  metadataBase: new URL('https://dyad-studio.vercel.app'),
+  alternates: { canonical: '/' },
   openGraph: {
     type: 'website',
     locale: 'fr_FR',
-    url: 'https://dyad-vert.vercel.app',
+    url: 'https://dyad-studio.vercel.app',
     siteName: 'Dyad',
-    title: 'Dyad — Venture Studio en dynamiques sociales & systèmes relationnels',
+    title: 'Dyad — Comprendre vos relations. Choisir avec clarté.',
     description:
-      '171 SaaS répartis en 7 catégories : rencontres, couple, théories H/F, attachement, reconstruction, communication et intimité.',
+      '171 outils concrets répartis en 7 moments relationnels : rencontres, couple, théories H/F, attachement, rupture, communication et intimité.',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Dyad — Venture Studio',
+    title: 'Dyad — Venture Studio Relationnel',
     description:
-      'Catalogue interactif de 171 SaaS dédiés aux dynamiques sociales et à la psychologie relationnelle.',
+      '171 micro-SaaS conçus pour éclairer vos décisions affectives et sociales.',
   },
-  robots: {
-    index: true,
-    follow: true,
-  },
+  robots: { index: true, follow: true },
   icons: {
     icon: [{ url: '/favicon.svg', type: 'image/svg+xml' }],
     shortcut: '/favicon.svg',
   },
 };
+
+const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('dyad-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}else{document.documentElement.setAttribute('data-theme','light');}}catch(e){document.documentElement.setAttribute('data-theme','light');}})();`;
 
 export default function RootLayout({
   children,
@@ -76,12 +83,15 @@ export default function RootLayout({
   return (
     <html
       lang="fr"
-      className={`${inter.variable} ${jetbrainsMono.variable} dark scroll-smooth bg-[#09090B]`}
+      data-theme="light"
+      suppressHydrationWarning
+      className={`${inter.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} scroll-smooth`}
     >
       <head>
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
-      <body className="min-h-screen bg-[#09090B] text-[#FAFAFA] font-sans antialiased selection:bg-[#FAFAFA] selection:text-[#09090B]">
+      <body className="min-h-screen font-sans antialiased">
         {children}
       </body>
     </html>

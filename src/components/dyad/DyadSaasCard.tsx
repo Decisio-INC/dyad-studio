@@ -4,6 +4,7 @@ import React from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { DyadSaas } from '@/types/dyad';
 import { getCategoryMeta } from '@/lib/dyad-categories';
+import { VerticalPreviewFrame } from './VerticalPreviewFrame';
 
 interface DyadSaasCardProps {
   item: DyadSaas;
@@ -17,7 +18,6 @@ export const DyadSaasCard: React.FC<DyadSaasCardProps> = ({
   compact = false,
 }) => {
   const catMeta = getCategoryMeta(item.category);
-  const formattedId = `#${item.id.padStart(3, '0')}`;
 
   return (
     <article
@@ -30,22 +30,22 @@ export const DyadSaasCard: React.FC<DyadSaasCardProps> = ({
           onSelect(item);
         }
       }}
-      className="group relative flex flex-col justify-between rounded-xl border border-white/[0.08] bg-[#111113] p-5 text-left transition-all duration-150 hover:border-[#27272A] hover:bg-[#141417] cursor-pointer focus-visible:outline-white/70"
+      className="dyad-card group flex flex-col justify-between rounded-2xl p-4 text-left cursor-pointer focus-visible:outline-[var(--accent-warm)]"
     >
-      {/* Top row: ID / Index + Category badge + Active status dot */}
       <div className="space-y-4">
+        {/* Vertical Front-Page Screenshot Viewport */}
+        <VerticalPreviewFrame item={item} aspect="3/4" />
+
+        {/* Meta strip */}
         <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2 min-w-0">
-            <span className="font-mono text-[11px] tabular-nums text-[#71717A] shrink-0">
-              {formattedId}
+          <div className="flex min-w-0 items-center gap-2">
+            <span className="shrink-0 font-mono text-[10px] tabular-nums tracking-wider text-[var(--ink-muted)]">
+              {item.code}
             </span>
             {!compact && (
-              <span
-                className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.08] bg-white/[0.02] px-2 py-0.5 text-[10px] font-medium tracking-wide text-[#A1A1AA] truncate max-w-[190px]"
-                title={item.category}
-              >
+              <span className="inline-flex min-w-0 items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface-muted)]/70 px-2 py-0.5 text-[10px] font-medium text-[var(--ink-secondary)]">
                 <span
-                  className="h-1.5 w-1.5 rounded-full shrink-0"
+                  className="h-1.5 w-1.5 shrink-0 rounded-full"
                   style={{ backgroundColor: catMeta.accent }}
                 />
                 <span className="truncate">{catMeta.shortLabel}</span>
@@ -54,89 +54,57 @@ export const DyadSaasCard: React.FC<DyadSaasCardProps> = ({
           </div>
 
           <span
-            className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider shrink-0"
+            className="inline-flex shrink-0 items-center gap-1 font-mono text-[9.5px] uppercase tracking-wider text-[var(--ink-muted)]"
             title={
               item.isActive
                 ? 'Actif (is_active: true)'
-                : 'Statut non renseigné dans Autres champs bruts'
+                : 'Statut non renseigné dans la feuille'
             }
           >
             <span
               className={`h-1.5 w-1.5 rounded-full ${
-                item.isActive ? 'bg-emerald-400/90' : 'bg-[#3F3F46]'
+                item.isActive ? 'bg-emerald-500' : 'bg-[var(--ink-muted)]/35'
               }`}
             />
-            <span className={item.isActive ? 'text-[#A1A1AA]' : 'text-[#52525B]'}>
-              {item.isActive ? 'Actif' : 'Base'}
-            </span>
+            {item.isActive ? 'Actif' : 'Base'}
           </span>
         </div>
 
-        {/* Glyph + SaaS Name */}
-        <div className="flex items-center gap-3">
-          {item.glyph ? (
-            <span
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/[0.08] bg-[#09090B] text-base leading-none select-none"
-              aria-hidden="true"
-            >
-              {item.glyph}
-            </span>
-          ) : (
-            <span
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/[0.08] bg-[#09090B] font-mono text-[11px] font-medium text-[#A1A1AA] select-none"
-              aria-hidden="true"
-            >
-              {item.name.slice(0, 2).toUpperCase()}
-            </span>
-          )}
-          <div className="min-w-0">
-            <h3 className="truncate text-[15px] font-medium tracking-[-0.015em] text-[#FAFAFA] group-hover:text-white">
-              {item.name}
-            </h3>
-            <p className="truncate font-mono text-[10px] text-[#71717A] mt-0.5">
-              {item.url ? item.url.replace(/^https?:\/\//i, '').replace(/\/$/, '') : 'URL non disponible'}
-            </p>
-          </div>
+        {/* Title & B2C Summary */}
+        <div className="space-y-1.5">
+          <h3 className="flex items-center gap-2 text-[15px] font-semibold tracking-[-0.015em] text-[var(--ink)] leading-snug">
+            {item.glyph && (
+              <span className="text-[15px] leading-none select-none" aria-hidden="true">
+                {item.glyph}
+              </span>
+            )}
+            <span className="truncate">{item.name}</span>
+          </h3>
+          <p className="line-clamp-2 text-[13px] leading-relaxed text-[var(--ink-secondary)]">
+            {item.description || item.problem}
+          </p>
         </div>
-
-        {/* 1-line Summary */}
-        <p className="line-clamp-2 text-[13px] leading-relaxed text-[#A1A1AA]">
-          {item.description || item.problem}
-        </p>
-
-        {/* Business Value 1 Highlight */}
-        {item.businessValue1 && (
-          <div className="rounded-lg border border-white/[0.05] bg-[#09090B]/70 px-3 py-2.5">
-            <span className="block font-mono text-[9px] uppercase tracking-[0.14em] text-[#71717A] mb-1">
-              Business Value 01
-            </span>
-            <p className="line-clamp-2 text-[12px] leading-snug text-[#D4D4D8]">
-              {item.businessValue1}
-            </p>
-          </div>
-        )}
       </div>
 
-      {/* Bottom Action Bar */}
-      <div className="mt-4 flex items-center justify-between border-t border-white/[0.06] pt-3.5">
-        <span className="font-mono text-[10px] text-[#71717A] group-hover:text-[#A1A1AA] transition-colors">
-          Inspecter la fiche →
+      {/* Bottom Action Row */}
+      <div className="mt-4 flex items-center justify-between gap-2 border-t border-[var(--border)] pt-3">
+        <span className="text-[11.5px] font-medium text-[var(--ink-muted)] group-hover:text-[var(--ink)] transition-colors">
+          Voir la fiche →
         </span>
-
         {item.url ? (
           <a
             href={item.url}
             target="_blank"
             rel="noopener noreferrer"
             onClick={(e) => e.stopPropagation()}
-            className="inline-flex items-center gap-1 rounded-md border border-white/[0.08] bg-white/[0.02] px-2.5 py-1 font-mono text-[11px] font-medium text-[#E4E4E7] transition-all hover:border-white/20 hover:bg-[#FAFAFA] hover:text-[#09090B]"
-            aria-label={`Ouvrir ${item.name} dans un nouvel onglet`}
+            className="inline-flex items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--bg-elevated)] px-3 py-1 text-[11px] font-medium text-[var(--ink)] transition-all hover:border-transparent hover:bg-[var(--accent-primary)] hover:text-[var(--accent-primary-ink)]"
+            aria-label={`Ouvrir ${item.name}`}
           >
-            <span>Launch</span>
+            <span>Ouvrir</span>
             <ArrowUpRight className="h-3 w-3" />
           </a>
         ) : (
-          <span className="font-mono text-[10px] text-[#52525B]">Offline</span>
+          <span className="font-mono text-[10px] text-[var(--ink-muted)]">Hors ligne</span>
         )}
       </div>
     </article>

@@ -1,26 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" width="36" height="36" fill="none">
   <style>
-    .bg { fill: #09090B; }
-    .fg { fill: #FAFAFA; }
-    .stroke { stroke: #FAFAFA; }
-    .arc-muted { stroke: #FAFAFA; stroke-opacity: 0.42; }
-    @media (prefers-color-scheme: light) {
-      .bg { fill: #09090B; }
-      .fg { fill: #FAFAFA; }
-      .stroke { stroke: #FAFAFA; }
-      .arc-muted { stroke: #FAFAFA; stroke-opacity: 0.42; }
-    }
+    .tile { fill: #0B1020; }
+    .arc-a { stroke: #F8FAFC; stroke-opacity: 0.45; }
+    .arc-b { stroke: #F8FAFC; }
+    .axis { stroke: #F8FAFC; stroke-opacity: 0.72; }
+    .pole-a { fill: #F8FAFC; }
+    .pole-b { stroke: #F8FAFC; fill: #0B1020; }
+    .spark { fill: #D09B7F; }
     @media (prefers-color-scheme: dark) {
-      .bg { fill: #FAFAFA; }
-      .fg { fill: #09090B; }
-      .stroke { stroke: #09090B; }
-      .arc-muted { stroke: #09090B; stroke-opacity: 0.42; }
+      .tile { fill: #F1F5F9; }
+      .arc-a { stroke: #070D19; stroke-opacity: 0.4; }
+      .arc-b { stroke: #070D19; }
+      .axis { stroke: #070D19; stroke-opacity: 0.65; }
+      .pole-a { fill: #070D19; }
+      .pole-b { stroke: #070D19; fill: #F1F5F9; }
+      .spark { fill: #9A5B3E; }
     }
   </style>
-  <rect class="bg" width="32" height="32" rx="8"/>
-  <path class="arc-muted" d="M12.5 8.8A8.2 8.2 0 0 0 12.5 23.2" stroke-width="1.5" stroke-linecap="round"/>
-  <path class="stroke" d="M19.5 7.4A9.4 9.4 0 0 1 19.5 24.6" stroke-width="1.5" stroke-linecap="round"/>
-  <line class="stroke" x1="12" y1="16" x2="20" y2="16" stroke-width="1.6" stroke-linecap="round"/>
-  <circle class="fg" cx="11.2" cy="16" r="3.4"/>
-  <circle class="stroke" cx="20.8" cy="16" r="3" stroke-width="1.8"/>
+  <rect class="tile" width="36" height="36" rx="10"/>
+  <path class="arc-a" d="M14.2 8.4A10.2 10.2 0 0 0 14.2 27.6" stroke-width="1.8" stroke-linecap="round"/>
+  <path class="arc-b" d="M21.8 8.4A10.2 10.2 0 0 1 21.8 27.6" stroke-width="1.8" stroke-linecap="round"/>
+  <line class="axis" x1="12.6" y1="18" x2="23.4" y2="18" stroke-width="1.5" stroke-linecap="round"/>
+  <circle class="pole-a" cx="12.2" cy="18" r="3.4"/>
+  <circle class="pole-b" cx="23.8" cy="18" r="3.2" stroke-width="1.9"/>
+  <circle class="spark" cx="18" cy="13.2" r="1.4"/>
 </svg>
