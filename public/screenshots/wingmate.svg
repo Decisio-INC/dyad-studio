@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 844" width="390" height="844" fill="none">
+  <!-- Device Background -->
+  <rect width="390" height="844" fill="#FAFAFA"/>
+  
+  <!-- Status Bar (iOS Dark Style for Light Screen) -->
+  <text x="36" y="38" fill="#171717" font-family="-apple-system, system-ui, sans-serif" font-size="14" font-weight="600">9:41</text>
+  <g transform="translate(325, 26)" fill="#171717">
+    <rect x="0" y="8" width="3" height="4" rx="1"/>
+    <rect x="5" y="6" width="3" height="6" rx="1"/>
+    <rect x="10" y="3" width="3" height="9" rx="1"/>
+    <rect x="15" y="0" width="3" height="12" rx="1"/>
+    <rect x="24" y="2" width="22" height="10" rx="3" stroke="#171717" stroke-width="1.5" fill="none"/>
+    <rect x="26" y="4" width="14" height="6" rx="1.5" fill="#171717"/>
+    <path d="M47 5.5v3" stroke="#171717" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Product Navbar -->
+  <g transform="translate(24, 66)">
+    <text x="0" y="20" fill="#171717" font-family="-apple-system, system-ui, sans-serif" font-size="22" font-weight="600" letter-spacing="-0.5">Wingmate</text>
+    <rect x="230" y="2" width="112" height="26" rx="13" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
+    <text x="242" y="19" fill="#171717" font-family="-apple-system, system-ui, sans-serif" font-size="10" font-weight="600">SÉDUCTION ÉTHIQUE</text>
+  </g>
+
+  <!-- Real-time Social Signal Analysis Card -->
+  <g transform="translate(24, 115)">
+    <rect width="342" height="240" rx="24" fill="#FFFFFF" stroke="#EAEAEA" stroke-width="1"/>
+    <text x="24" y="34" fill="#777777" font-family="-apple-system, system-ui, sans-serif" font-size="10" font-weight="600" letter-spacing="1">DÉCODAGE DES SIGNAUX NON-VERBAUX</text>
+    <text x="24" y="58" fill="#171717" font-family="-apple-system, system-ui, sans-serif" font-size="16" font-weight="600">Analyse de la synchronie sociale</text>
+
+    <!-- Signal Metrics -->
+    <g transform="translate(24, 85)">
+      <text x="0" y="12" fill="#525252" font-family="-apple-system, system-ui, sans-serif" font-size="11">Contact visuel (Aisance & Respect)</text>
+      <text x="294" y="12" text-anchor="end" fill="#171717" font-family="-apple-system, system-ui, sans-serif" font-size="11" font-weight="600">68 %</text>
+      <rect x="0" y="20" width="294" height="6" rx="3" fill="#F0F0F0"/>
+      <rect x="0" y="20" width="200" height="6" rx="3" fill="#B6A18A"/>
+    </g>
+
+    <g transform="translate(24, 130)">
+      <text x="0" y="12" fill="#525252" font-family="-apple-system, system-ui, sans-serif" font-size="11">Équilibre du temps de parole</text>
+      <text x="294" y="12" text-anchor="end" fill="#171717" font-family="-apple-system, system-ui, sans-serif" font-size="11" font-weight="600">52% / 48%</text>
+      <rect x="0" y="20" width="294" height="6" rx="3" fill="#F0F0F0"/>
+      <rect x="0" y="20" width="270" height="6" rx="3" fill="#171717"/>
+    </g>
+
+    <g transform="translate(24, 175)">
+      <text x="0" y="12" fill="#525252" font-family="-apple-system, system-ui, sans-serif" font-size="11">Perception du consentement & confort</text>
+      <text x="294" y="12" text-anchor="end" fill="#059669" font-family="-apple-system, system-ui, sans-serif" font-size="11" font-weight="600">Explicite & Validé</text>
+      <rect x="0" y="20" width="294" height="6" rx="3" fill="#F0F0F0"/>
+      <rect x="0" y="20" width="294" height="6" rx="3" fill="#10B981"/>
+    </g>
+  </g>
+
+  <!-- Progressive Exposure Challenge -->
+  <g transform="translate(24, 375)">
+    <rect width="342" height="190" rx="24" fill="#FFFFFF" stroke="#EAEAEA" stroke-width="1"/>
+    <text x="24" y="34" fill="#777777" font-family="-apple-system, system-ui, sans-serif" font-size="10" font-weight="600" letter-spacing="1">EXPOSITION GRADUELLE • PALIER 03</text>
+    <text x="24" y="60" fill="#171717" font-family="-apple-system, system-ui, sans-serif" font-size="16" font-weight="600">Désamorcer l'anxiété d'approche</text>
+    
+    <g transform="translate(24, 82)">
+      <rect width="294" height="74" rx="12" fill="#F7F7F7"/>
+      <text x="14" y="24" fill="#171717" font-family="-apple-system, system-ui, sans-serif" font-size="12" font-weight="500">Exercice comportemental du jour :</text>
+      <text x="14" y="44" fill="#737373" font-family="-apple-system, system-ui, sans-serif" font-size="11">Engager une salutation chaleureuse avec un(e)</text>
+      <text x="14" y="60" fill="#737373" font-family="-apple-system, system-ui, sans-serif" font-size="11">inconnu(e) sans aucune attente de résultat.</text>
+    </g>
+  </g>
+
+  <!-- Ethical Seal Banner -->
+  <g transform="translate(24, 585)">
+    <rect width="342" height="135" rx="24" fill="#171717"/>
+    <text x="24" y="34" fill="#B6A18A" font-family="-apple-system, system-ui, sans-serif" font-size="10" font-weight="600" letter-spacing="1">CHARTE D'ÉTHIQUE DYAD</text>
+    <text x="24" y="58" fill="#FFFFFF" font-family="-apple-system, system-ui, sans-serif" font-size="15" font-weight="500">Zéro technique manipulatoire</text>
+    <text x="24" y="80" fill="#A3A3A3" font-family="-apple-system, system-ui, sans-serif" font-size="12">Rejet total des stratégies de prédation, valorisation de l'empathie et de la clarté.</text>
+    <rect x="24" y="98" width="160" height="24" rx="12" fill="#262626"/>
+    <text x="36" y="114" fill="#B6A18A" font-family="-apple-system, system-ui, sans-serif" font-size="10" font-weight="600">CHARTE RESPECTÉE • 100%</text>
+  </g>
+
+  <!-- Bottom Navigation -->
+  <g transform="translate(0, 754)">
+    <rect width="390" height="90" fill="#FFFFFF" stroke="#EAEAEA" stroke-width="1"/>
+    <g transform="translate(50, 20)">
+      <circle cx="15" cy="12" r="8" fill="#171717"/>
+      <text x="5" y="34" fill="#171717" font-family="-apple-system, system-ui, sans-serif" font-size="10" font-weight="600">Radar</text>
+    </g>
+    <g transform="translate(145, 20)">
+      <circle cx="15" cy="12" r="8" fill="none" stroke="#777777" stroke-width="2"/>
+      <text x="1" y="34" fill="#777777" font-family="-apple-system, system-ui, sans-serif" font-size="10">Exercices</text>
+    </g>
+    <g transform="translate(240, 20)">
+      <circle cx="15" cy="12" r="8" fill="none" stroke="#777777" stroke-width="2"/>
+      <text x="2" y="34" fill="#777777" font-family="-apple-system, system-ui, sans-serif" font-size="10">Signaux</text>
+    </g>
+    <g transform="translate(325, 20)">
+      <circle cx="15" cy="12" r="8" fill="none" stroke="#777777" stroke-width="2"/>
+      <text x="5" y="34" fill="#777777" font-family="-apple-system, system-ui, sans-serif" font-size="10">Profil</text>
+    </g>
+  </g>
+</svg>
